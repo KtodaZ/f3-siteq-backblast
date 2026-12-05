@@ -104,7 +104,7 @@ async function preprocessImageForFaceDetection(imageBuffer) {
 		// Group photo optimizations - all photos are group photos
 		let processor = sharp(imageBuffer)
 			.normalize() // Improve contrast and brightness
-			.sharpen(1.5) // Enhance edge definition for small faces
+			.sharpen({ sigma: 1.5 }) // Enhance edge definition for small faces
 			.gamma(1.1); // Slightly brighten for better face visibility
 
 		// Ensure minimum resolution for small faces (min 40x40 pixels per face)
